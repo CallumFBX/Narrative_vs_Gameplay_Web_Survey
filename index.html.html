@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Narrative vs Gameplay: Player Enjoyment — Questionnaire (PRO V2)</title>
+  <style>
+    :root{
+      --navy:#1A2B4C; --slate:#4A5568; --ink:#111827; --bg:#FFFFFF; --muted:#6B7280; --line:#E5E7EB; --accent:#2A3E6B;
+    }
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    .wrap{max-width:960px;margin:0 auto;padding:24px}
+    header{background:var(--navy);color:#fff;padding:18px 24px;border-radius:12px}
+    header h1{margin:0 0 4px;font-size:20px}
+    header p{margin:0;font-size:12px;opacity:.95}
+    .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+    .title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 6px}
+    .title h2{margin:0;font-size:18px;color:var(--navy)}
+    .subtitle{margin:6px 0 12px;color:var(--muted);font-size:14px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media (max-width:780px){.row{grid-template-columns:1fr}}
+    .q{margin:12px 0}
+    .q .label{font-weight:600;margin-bottom:6px}
+    .hint{color:var(--muted);font-size:13px}
+    .divider{height:1px;background:var(--line);margin:12px 0}
+    .scale{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+    .scale .tick{display:flex;align-items:center;gap:6px}
+    .checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    @media (max-width:780px){.checks{grid-template-columns:1fr 1fr}}
+    .actions{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+    button{background:var(--navy);border:none;color:#fff;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
+    button.secondary{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    .progress{display:flex;align-items:center;gap:10px;margin-top:14px}
+    .bar{height:8px;background:#E6ECF7;border-radius:999px;overflow:hidden;flex:1}
+    .bar > i{display:block;height:100%;background:var(--accent);width:0%}
+    .sr-only{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
+    input[type="text"],input[type="email"],input[type="number"],input[type="date"],textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}
+    textarea{min-height:100px}
+    fieldset{border:0;padding:0;margin:0}
+    legend{font-weight:700;color:var(--ink);margin:10px 0 6px}
+    label{display:flex;gap:8px;align-items:center}
+    .footer-note{color:var(--muted);font-size:12px;margin-top:6px}
+    .pill{background:#EEF2FF;color:var(--accent);display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .error{color:#B00020;font-size:13px;margin-top:6px}
+    .success{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;padding:10px 14px;border-radius:10px}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .small{font-size:13px}
+    pre{white-space:pre-wrap;word-wrap:break-word}
+    details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FAFBFF}
+    details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+    .note{background:#F8FAFC;border:1px dashed #CBD5E1;padding:10px 12px;border-radius:10px;font-size:14px;color:#334155}
+    .startbox{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    .timer{font-weight:700;color:var(--accent)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header aria-label="Study header">
+      <h1>Narrative vs Gameplay: Player Enjoyment — Questionnaire (PRO V2)</h1>
+      <p>U31481 • 2025/26 • Researcher: Callum Benfield (UP2108510) • Supervisor: Leila DeLara</p>
+      <div class="progress" aria-live="polite">
+        <span id="progressLabel" class="pill">Section 1 of 8</span>
+        <div class="bar" aria-hidden="true"><i id="progressFill"></i></div>
+      </div>
+    </header>
+
+    <noscript>
+      <p class="error card">This survey requires JavaScript for the multi‑step flow. Please enable JavaScript or use a browser that supports it.</p>
+    </noscript>
+
+    <form id="survey" novalidate>
+      <!-- SECTION 1: Consent & Study Information -->
+      <section class="card" data-step="1">
+        <div class="title"><h2>Consent, GDPR & Study Information</h2><span class="small">Required</span></div>
+
+        <p class="subtitle"><strong>What is this study?</strong> We are comparing two game design approaches — <em>narrative / campaign</em> (story‑led) and <em>gameplay / arcade</em> (mechanics‑led) — to understand how each influences player enjoyment, engagement (including <em>flow</em>), emotional response, and perceived control (<em>agency</em>). You will briefly try both styles, then answer questions about your experience.</p>
+
+        <p class="subtitle"><strong>What will you do?</strong> (1) Share a quick profile of your play background. (2) Play a short <em>Session A</em> (narrative/campaign). (3) Play a short <em>Session B</em> (gameplay/arcade). (4) Rate each session and compare them. (5) Optionally answer a few profiling items. Total time is ~10–15 minutes.</p>
+
+        <p class="subtitle"><strong>Why this matters:</strong> Findings will help identify where story‑led and mechanics‑led designs best deliver enjoyment and agency, informing balanced approaches that benefit players and the wider games industry.</p>
+
+        <details class="q">
+          <summary>Key terms (quick glossary)</summary>
+          <div class="note">
+            <p><strong>Agency:</strong> Your sense of being able to meaningfully influence what happens (e.g., choices that affect outcomes).</p>
+            <p><strong>Flow:</strong> A deep focus state where you lose track of time because challenge and skill are well‑matched.</p>
+            <p><strong>Replayability:</strong> Motivation to play again (e.g., to beat a score, explore different choices, or improve).</p>
+          </div>
+        </details>
+
+        <div class="divider"></div>
+        <ul class="subtitle" style="padding-left:18px;list-style:disc">
+          <li><strong>Data & Privacy:</strong> Responses are anonymised and stored on secure University systems. No personal identifiers will be shared outside the University. Data are used only for assessment/learning on this module (supervised by Leila DeLara) and will be deleted within 12 months of final grading.</li>
+          <li><strong>Voluntary:</strong> Participation is voluntary. You may skip questions and stop at any time without penalty. You can withdraw up to the point of anonymisation.</li>
+          <li><strong>Risks & Benefits:</strong> Minimal risk (standard playtest). Indirect benefits include contributing to best‑practice design guidance and receiving a short summary if you opt in.</li>
+          <li><strong>Contacts:</strong> Researcher — Callum Benfield (UP2108510). Supervisor — Leila DeLara.</li>
+        </ul>
+
+        <details class="q">
+          <summary>GDPR (UK/EEA data protection) summary</summary>
+          <div class="note">
+            <p><strong>Lawful basis:</strong> Consent. You may withdraw consent any time before anonymisation.</p>
+            <p><strong>Your rights:</strong> access, rectification, erasure, restriction, data portability, and to withdraw consent. Exercising these rights may be limited once data are anonymised.</p>
+            <p><strong>Data controller:</strong> The researcher’s institution for this study. Data are used only for the stated academic purpose.</p>
+            <p><strong>Retention:</strong> Up to 12 months after final grading, then deletion.</p>
+          </div>
+        </details>
+
+        <fieldset class="q">
+          <legend>Tick to confirm:</legend>
+          <div class="q">
+            <label><input type="checkbox" name="CONSENT_1" required> I am 18+ and voluntarily agree to take part.</label>
+            <label><input type="checkbox" name="CONSENT_2" required> I understand I can stop at any time and withdraw before anonymisation.</label>
+            <label><input type="checkbox" name="CONSENT_3" required> My data will be stored securely and used only for academic purposes within the University.</label>
+            <label><input type="checkbox" name="CONSENT_4" required> No personal identifiers will be shared outside the University.</label>
+            <label><input type="checkbox" name="CONSENT_5" required> I consent to my anonymised responses being used in the final dissertation.</label>
+            <label><input type="checkbox" name="CONSENT_GDPR" required> I have read and understand the GDPR summary above.</label>
+          </div>
+          <p id="consentError" class="error" hidden>Please tick all consent statements to continue.</p>
+        </fieldset>
+
+        <div class="divider"></div>
+        <div class="row">
+          <label class="q"><span class="label">Email me a summary (optional)</span>
+            <input type="email" name="EMAIL" placeholder="you@example.com" inputmode="email" aria-describedby="emailHint">
+            <span class="hint" id="emailHint">If provided, we may send a short findings summary and use it for optional follow-up (if ticked).</span>
+          </label>
+          <div class="q">
+            <label><input type="checkbox" name="OPT_SUMMARY"> Email me a short findings summary</label>
+            <label><input type="checkbox" name="OPT_FOLLOWUP"> Contact me for follow-up questions (uses same email)</label>
+          </div>
+        </div>
+        <div class="grid2 q">
+          <label>Participant signature (type name)
+            <input type="text" name="SIG_NAME" placeholder="Type full name" required>
+          </label>
+          <label>Date
+            <input type="date" name="SIG_DATE" required>
+          </label>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Participant Profile (Pre-Play) -->
+      <section class="card" data-step="2" hidden>
+        <div class="title"><h2>Section 1 — Participant Profile (Pre‑Play)</h2><span class="small">Required</span></div>
+        <p class="subtitle">These questions help interpret your answers in context (e.g., experience level, play style, and genre preferences). They are used only for grouped analysis and will never be reported in a way that could identify you.</p>
+
+        <div class="row">
+          <label>First name (optional)
+            <input type="text" name="P_FIRSTNAME" autocomplete="given-name">
+          </label>
+          <label>Device used today
+            <input type="text" name="P_DEVICE" placeholder="e.g., PC, laptop, console, phone">
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Input method
+            <input type="text" name="P_INPUT" placeholder="e.g., keyboard & mouse, controller">
+          </label>
+          <label>Play setting (optional)
+            <input type="text" name="P_CONTEXT" placeholder="e.g., at home, lab, quiet room, etc.">
+          </label>
+        </div>
+
+        <fieldset class="q"><legend>Age band</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="P_AGE" value="18–24" required> 18–24</label>
+            <label class="tick"><input type="radio" name="P_AGE" value="25–34"> 25–34</label>
+            <label class="tick"><input type="radio" name="P_AGE" value="35–44"> 35–44</label>
+            <label class="tick"><input type="radio" name="P_AGE" value="45+"> 45+</label>
+            <label class="tick"><input type="radio" name="P_AGE" value="Prefer not to say"> Prefer not to say</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q"><legend>Gender</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="P_GENDER" value="Female" required> Female</label>
+            <label class="tick"><input type="radio" name="P_GENDER" value="Male"> Male</label>
+            <label class="tick"><input type="radio" name="P_GENDER" value="Non-binary"> Non-binary</label>
+            <label class="tick"><input type="radio" name="P_GENDER" value="Prefer not to say"> Prefer not to say</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q"><legend>Play frequency</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="P_FREQ" value="Daily" required> Daily</label>
+            <label class="tick"><input type="radio" name="P_FREQ" value="Several/week"> Several/week</label>
+            <label class="tick"><input type="radio" name="P_FREQ" value="Weekly"> Weekly</label>
+            <label class="tick"><input type="radio" name="P_FREQ" value="Occasionally"> Occasionally</label>
+            <label class="tick"><input type="radio" name="P_FREQ" value="Rarely"> Rarely</label>
+            <label class="tick"><input type="radio" name="P_FREQ" value="Never"> Never</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q"><legend>Years gaming</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="P_YEARS" value="<1" required> &lt;1</label>
+            <label class="tick"><input type="radio" name="P_YEARS" value="1–3"> 1–3</label>
+            <label class="tick"><input type="radio" name="P_YEARS" value="4–7"> 4–7</label>
+            <label class="tick"><input type="radio" name="P_YEARS" value="8–12"> 8–12</label>
+            <label class="tick"><input type="radio" name="P_YEARS" value="13+"> 13+</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q"><legend>Preferred play style</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="P_STYLE" value="Mostly alone" required> Mostly alone</label>
+            <label class="tick"><input type="radio" name="P_STYLE" value="Local friends"> Local friends</label>
+            <label class="tick"><input type="radio" name="P_STYLE" value="Online with others"> Online with others</label>
+            <label class="tick"><input type="radio" name="P_STYLE" value="A mix of both"> A mix of both</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q"><legend>Enjoy fiction (books/films/series)?</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="P_FICTION" value="Yes, regularly" required> Yes, regularly</label>
+            <label class="tick"><input type="radio" name="P_FICTION" value="Sometimes"> Sometimes</label>
+            <label class="tick"><input type="radio" name="P_FICTION" value="Rarely"> Rarely</label>
+            <label class="tick"><input type="radio" name="P_FICTION" value="Not at all"> Not at all</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q"><legend>Enjoy reading story/novels?</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="P_READ" value="Love it" required> Love it</label>
+            <label class="tick"><input type="radio" name="P_READ" value="Like it"> Like it</label>
+            <label class="tick"><input type="radio" name="P_READ" value="Neutral"> Neutral</label>
+            <label class="tick"><input type="radio" name="P_READ" value="Dislike it"> Dislike it</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q"><legend>Favourite genres (tick all that apply)</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="G_1"> Narrative/Story</label>
+            <label><input type="checkbox" name="G_2"> Action/Shooter</label>
+            <label><input type="checkbox" name="G_3"> RPG</label>
+            <label><input type="checkbox" name="G_4"> Strategy/Management</label>
+            <label><input type="checkbox" name="G_5"> Simulation/Sandbox</label>
+            <label><input type="checkbox" name="G_6"> Open World</label>
+            <label><input type="checkbox" name="G_7"> Puzzle/Casual</label>
+            <label><input type="checkbox" name="G_8"> Horror/Mystery</label>
+            <label><input type="checkbox" name="G_9"> Sports/Racing</label>
+            <label><input type="checkbox" name="G_10"> Party/Co‑op</label>
+            <label><input type="checkbox" name="G_11"> Rogue‑lite</label>
+            <label><input type="checkbox" name="G_12"> Other</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q"><legend>Top 3 attractions in games (tick up to 3)</legend>
+          <div class="checks" style="grid-template-columns:1fr 1fr">
+            <label><input type="checkbox" name="A_1"> Story & characters</label>
+            <label><input type="checkbox" name="A_2"> Systems depth</label>
+            <label><input type="checkbox" name="A_3"> Creative freedom</label>
+            <label><input type="checkbox" name="A_4"> Challenge & mastery</label>
+            <label><input type="checkbox" name="A_5"> Visuals & sound</label>
+            <label><input type="checkbox" name="A_6"> Multiplayer/community</label>
+            <label><input type="checkbox" name="A_7"> Emotional impact</label>
+            <label><input type="checkbox" name="A_8"> Replay value/score chasing</label>
+          </div>
+          <p class="hint">Up to 3 may be selected.</p>
+        </fieldset>
+
+        <label class="q">Favourite recent game & why
+          <textarea name="P_FAV" placeholder="Short answer"></textarea>
+        </label>
+      </section>
+
+      <!-- SECTION 3: Start Narrative Playtest -->
+      <section class="card" data-step="3" hidden>
+        <div class="title"><h2>Section 2 — Narrative Playtest: Start</h2><span class="small">Read then begin</span></div>
+        <div class="startbox">
+          <div>
+            <p class="subtitle"><strong>Instructions:</strong> Please start the <em>Narrative / Campaign</em> build now. Play for 5–7 minutes or until you reach a natural pause. When finished, return here to complete the ratings.</p>
+            <ul class="subtitle" style="padding-left:18px;list-style:disc">
+              <li>Focus on story immersion, characters, choices, pacing, and how much <em>agency</em> you felt.</li>
+              <li>Play as you normally would; there is no single correct way.</li>
+              <li>If you encounter issues (bugs, unclear goals), make a mental note.</li>
+            </ul>
+            <label class="q"><input type="checkbox" name="A_DONE" id="A_DONE"> I have completed the narrative playtest.</label>
+          </div>
+          <div>
+            <p class="subtitle"><strong>Timer:</strong> <span id="A_TIMER" class="timer">00:00</span></p>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="secondary" id="A_START">Start timer</button>
+              <button type="button" class="secondary" id="A_STOP">Stop timer</button>
+            </div>
+            <input type="hidden" name="A_PLAYTIME" id="A_PLAYTIME" value="0">
+          </div>
+        </div>
+        <p class="hint">Click <strong>Next</strong> after you finish playing and tick the confirmation box.</p>
+      </section>
+
+      <!-- SECTION 4: Session A Ratings -->
+      <section class="card" data-step="4" hidden>
+        <div class="title"><h2>Section 2 — Session A: Narrative / Campaign (Ratings)</h2><span class="small">Required</span></div>
+        <p class="subtitle"><strong>How to rate:</strong> Use 1–5 where 1 = Strongly Disagree and 5 = Strongly Agree. Think about story immersion, emotional impact, meaningful choices, and whether you felt <em>agency</em>.</p>
+        <div id="likertA"></div>
+        <div class="grid2">
+          <label>A10. Overall enjoyment (0–10)
+            <input type="number" name="A_ENJOY_0_10" min="0" max="10" step="1" required>
+          </label>
+          <label>A11. Clarity of goals/objectives (1–5)
+            <input type="number" name="A_GOALS" min="1" max="5" step="1" required>
+          </label>
+        </div>
+        <label class="q">A12. Most powerful/memorable story moment
+          <textarea name="A_MEM" required></textarea>
+        </label>
+        <label class="q">A13. Anything that broke immersion or reduced enjoyment
+          <textarea name="A_BREAK"></textarea>
+        </label>
+        <label class="q">A14. If you could change one thing to improve Session A, what would it be?
+          <textarea name="A_IMPROVE"></textarea>
+        </label>
+      </section>
+
+      <!-- SECTION 5: Start Gameplay Playtest -->
+      <section class="card" data-step="5" hidden>
+        <div class="title"><h2>Section 3 — Gameplay Playtest: Start</h2><span class="small">Read then begin</span></div>
+        <div class="startbox">
+          <div>
+            <p class="subtitle"><strong>Instructions:</strong> Please start the <em>Gameplay / Arcade</em> build now. Play for 5–7 minutes or until you reach a natural pause. When finished, return here to complete the ratings.</p>
+            <ul class="subtitle" style="padding-left:18px;list-style:disc">
+              <li>Focus on approachability, mechanical satisfaction, challenge–skill balance, and feedback (hits, sounds, effects).</li>
+              <li>Notice whether you entered <em>flow</em> (deep focus/time loss).</li>
+              <li>Note any friction points (controls, readability, fairness).</li>
+            </ul>
+            <label class="q"><input type="checkbox" name="B_DONE" id="B_DONE"> I have completed the gameplay playtest.</label>
+          </div>
+          <div>
+            <p class="subtitle"><strong>Timer:</strong> <span id="B_TIMER" class="timer">00:00</span></p>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="secondary" id="B_START">Start timer</button>
+              <button type="button" class="secondary" id="B_STOP">Stop timer</button>
+            </div>
+            <input type="hidden" name="B_PLAYTIME" id="B_PLAYTIME" value="0">
+          </div>
+        </div>
+        <p class="hint">Click <strong>Next</strong> after you finish playing and tick the confirmation box.</p>
+      </section>
+
+      <!-- SECTION 6: Session B Ratings -->
+      <section class="card" data-step="6" hidden>
+        <div class="title"><h2>Section 3 — Session B: Gameplay / Arcade (Ratings)</h2><span class="small">Required</span></div>
+        <p class="subtitle"><strong>How to rate:</strong> Use 1–5 where 1 = Strongly Disagree and 5 = Strongly Agree. Focus on approachability, clarity of feedback, satisfying mechanics, challenge–skill balance, replay motivation, and <em>flow</em>.</p>
+        <div id="likertB"></div>
+        <div class="grid2">
+          <label>B10. Overall enjoyment (0–10)
+            <input type="number" name="B_ENJOY_0_10" min="0" max="10" step="1" required>
+          </label>
+          <label>B11. Clarity of goals/tutorial (1–5)
+            <input type="number" name="B_GOALS" min="1" max="5" step="1" required>
+          </label>
+        </div>
+        <label class="q">B12. Most fun or rewarding moment
+          <textarea name="B_FUN" required></textarea>
+        </label>
+        <label class="q">B13. Anything that limited enjoyment
+          <textarea name="B_LIMIT"></textarea>
+        </label>
+        <label class="q">B14. If you could change one thing to improve Session B, what would it be?
+          <textarea name="B_IMPROVE"></textarea>
+        </label>
+      </section>
+
+      <!-- SECTION 7: Comparison & Industry -->
+      <section class="card" data-step="7" hidden>
+        <div class="title"><h2>Section 4 — Comparison & Industry</h2><span class="small">Required</span></div>
+        <p class="subtitle">Compare A vs B directly. Choose which delivered more <em>enjoyment</em>, <em>agency</em>, <em>emotional engagement</em>, and <em>replayability</em>. Then explain your preferences and suggest a practical balance (e.g., 60/40). This guides actionable recommendations for designers.</p>
+        <fieldset class="q"><legend>C1. Which session did you enjoy more?</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="C_ENJOY" value="Narrative (A)" required> Narrative (A)</label>
+            <label class="tick"><input type="radio" name="C_ENJOY" value="Gameplay (B)"> Gameplay (B)</label>
+            <label class="tick"><input type="radio" name="C_ENJOY" value="Both equally"> Both equally</label>
+            <label class="tick"><input type="radio" name="C_ENJOY" value="Neither"> Neither</label>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend>C2. Which gave a stronger sense of control/agency?</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="C_AGENCY" value="Narrative (A)" required> Narrative (A)</label>
+            <label class="tick"><input type="radio" name="C_AGENCY" value="Gameplay (B)"> Gameplay (B)</label>
+            <label class="tick"><input type="radio" name="C_AGENCY" value="Equal"> Equal</label>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend>C3. Which was more emotionally engaging?</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="C_EMOTION" value="Narrative (A)" required> Narrative (A)</label>
+            <label class="tick"><input type="radio" name="C_EMOTION" value="Gameplay (B)"> Gameplay (B)</label>
+            <label class="tick"><input type="radio" name="C_EMOTION" value="Equal"> Equal</label>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend>C4. Which felt more replayable?</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="C_REPLAY" value="Narrative (A)" required> Narrative (A)</label>
+            <label class="tick"><input type="radio" name="C_REPLAY" value="Gameplay (B)"> Gameplay (B)</label>
+            <label class="tick"><input type="radio" name="C_REPLAY" value="Equal"> Equal</label>
+          </div>
+        </fieldset>
+        <fieldset class="q"><legend>C5. Which is more valuable for the games industry overall?</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="C_VALUE" value="Narrative-led design" required> Narrative-led design</label>
+            <label class="tick"><input type="radio" name="C_VALUE" value="Gameplay-led design"> Gameplay-led design</label>
+            <label class="tick"><input type="radio" name="C_VALUE" value="Equal importance"> Equal importance</label>
+          </div>
+        </fieldset>
+        <label class="q">C6. Explain your preference(s)
+          <textarea name="C_EXPLAIN" required></textarea>
+        </label>
+        <div class="row">
+          <label>C7. Best balance of story vs gameplay (e.g., 60/40) + brief reason
+            <textarea name="C_BAL_TXT"></textarea>
+          </label>
+          <label>C8. Did the order of sessions affect your answers? If yes, how?
+            <textarea name="C_ORDER"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- SECTION 8: Extra Profiling (Optional) -->
+      <section class="card" data-step="8" hidden>
+        <div class="title"><h2>Section 5 — Extra Profiling (Optional)</h2><span class="small">Optional</span></div>
+        <p class="subtitle">These items capture your general preferences outside this specific session (e.g., whether you typically seek story or mastery). They help interpret individual differences that can influence the A/B comparison.</p>
+        <div id="likertX"></div>
+        <fieldset class="q"><legend>Accessibility & comfort (optional)</legend>
+          <div class="scale">
+            <label class="tick"><input type="radio" name="X_COMFORT" value="No issues"> No issues</label>
+            <label class="tick"><input type="radio" name="X_COMFORT" value="Minor discomfort"> Minor discomfort</label>
+            <label class="tick"><input type="radio" name="X_COMFORT" value="Motion/visual discomfort"> Motion/visual discomfort</label>
+            <label class="tick"><input type="radio" name="X_COMFORT" value="Other"> Other</label>
+          </div>
+        </fieldset>
+        <label class="q">Any other comments
+          <textarea name="X_OTHER" placeholder="Optional"></textarea>
+        </label>
+        <p class="footer-note">Confidentiality: All responses are anonymous and used solely for improvement and academic assessment.</p>
+      </section>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button type="button" class="secondary" id="prevBtn" disabled>Back</button>
+        <div style="display:flex;gap:10px">
+          <button type="button" id="loadBtn" class="secondary" title="Load a previously saved JSON draft">Load draft</button>
+          <button type="button" id="saveBtn" class="secondary" title="Download a JSON copy of your current answers">Save draft</button>
+          <button type="button" id="nextBtn">Next</button>
+          <button type="submit" id="submitBtn" hidden>Submit</button>
+        </div>
+      </div>
+
+      <div id="message" class="q" aria-live="polite"></div>
+    </form>
+
+    <footer class="footer-note">© 2025 — Study: Narrative vs Gameplay • You may stop at any time.</footer>
+  </div>
+
+  <script>
+    // ----- Likert builders -----
+    const buildLikert = (containerId, items) => {
+      const container = document.getElementById(containerId);
+      items.forEach(([name,label]) => {
+        const row = document.createElement('div');
+        row.className = 'q';
+        const q = document.createElement('div');
+        q.className = 'label';
+        q.textContent = label;
+        row.appendChild(q);
+        const scale = document.createElement('div');
+        scale.className = 'scale';
+        ['1','2','3','4','5'].forEach(v => {
+          const l = document.createElement('label');
+          l.className = 'tick';
+          const r = document.createElement('input');
+          r.type = 'radio'; r.name = name; r.value = v; r.required = true;
+          l.appendChild(r); l.appendChild(document.createTextNode(' '+v));
+          scale.appendChild(l);
+        });
+        row.appendChild(scale);
+        container.appendChild(row);
+      });
+    };
+
+    // Expanded A/B Likert with extra diagnostics
+    buildLikert('likertA',[
+      ['A_Q1','1. I felt transported/immersed in the story world.'],
+      ['A_Q2','2. I cared about the characters I met.'],
+      ['A_Q3','3. My choices felt meaningful to the outcome.'],
+      ['A_Q4','4. I experienced a variety of emotions.'],
+      ['A_Q5','5. I felt in control of my character\'s journey (agency).'],
+      ['A_Q6','6. The pacing of events kept me engaged.'],
+      ['A_Q7','7. Visuals and audio supported the intended emotion.'],
+      ['A_Q8','8. I lost track of time while playing (flow).'],
+      ['A_Q9','9. Dialogue and narrative cues were clear and readable.'],
+      ['A_Q10','10. The world felt coherent and believable.']
+    ]);
+
+    buildLikert('likertB',[
+      ['B_Q1','1. I could jump in and understand the game quickly.'],
+      ['B_Q2','2. The gameplay was immediately engaging.'],
+      ['B_Q3','3. I felt free to experiment and try new strategies.'],
+      ['B_Q4','4. I felt in control of the game at all times.'],
+      ['B_Q5','5. The challenge matched my skill (not too hard/easy).'],
+      ['B_Q6','6. Chasing score/time/performance was satisfying.'],
+      ['B_Q7','7. Feedback (hits, sounds, effects) felt rewarding.'],
+      ['B_Q8','8. I was motivated to replay and improve.'],
+      ['B_Q9','9. Controls felt precise and responsive.'],
+      ['B_Q10','10. The game communicated goals and progress clearly.']
+    ]);
+
+    buildLikert('likertX',[
+      ['X_Q1','1. I usually play for emotional storytelling.'],
+      ['X_Q2','2. I usually play for competition or mastery.'],
+      ['X_Q3','3. I prefer authored stories over sandbox experiences.'],
+      ['X_Q4','4. I prefer creating my own fun rather than following a story.'],
+      ['X_Q5','5. I tend to play with friends more than alone.'],
+      ['X_Q6','6. I actively seek out character-driven games.'],
+      ['X_Q7','7. I enjoy score chasing / speedrunning.'],
+      ['X_Q8','8. I value accessibility and comfort options highly.']
+    ]);
+
+    // ----- Multi-step navigation & progress -----
+    const steps = Array.from(document.querySelectorAll('[data-step]'));
+    let step = 1; const maxStep = steps.length;
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const label = document.getElementById('progressLabel');
+    const fill = document.getElementById('progressFill');
+    const form = document.getElementById('survey');
+    const msg = document.getElementById('message');
+
+    function updateProgress(){
+      label.textContent = `Section ${step} of ${maxStep}`;
+      fill.style.width = `${Math.round((step-1)/(maxStep-1)*100)}%`;
+      prevBtn.disabled = step===1;
+      nextBtn.hidden = step===maxStep;
+      submitBtn.hidden = step!==maxStep;
+      steps.forEach(s=>s.hidden = Number(s.dataset.step)!==step);
+      msg.textContent = '';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function validateConsent(){
+      const checks = ['CONSENT_1','CONSENT_2','CONSENT_3','CONSENT_4','CONSENT_5','CONSENT_GDPR'];
+      const all = checks.every(n => form.elements[n] && form.elements[n].checked);
+      document.getElementById('consentError').hidden = all;
+      return all;
+    }
+
+    // Timers for A/B
+    let A_t0=null, B_t0=null, A_elapsed=0, B_elapsed=0, A_iv=null, B_iv=null;
+    const fmt=(s)=>{const m=Math.floor(s/60).toString().padStart(2,'0');const r=Math.floor(s%60).toString().padStart(2,'0');return `${m}:${r}`}
+    const tickA=()=>{const now=Date.now(); A_elapsed = Math.floor((now - A_t0)/1000); document.getElementById('A_TIMER').textContent = fmt(A_elapsed);}
+    const tickB=()=>{const now=Date.now(); B_elapsed = Math.floor((now - B_t0)/1000); document.getElementById('B_TIMER').textContent = fmt(B_elapsed);}
+
+    document.addEventListener('click',(e)=>{
+      if(e.target.id==='A_START'){ A_t0=Date.now(); clearInterval(A_iv); A_iv=setInterval(tickA,500); }
+      if(e.target.id==='A_STOP'){ clearInterval(A_iv); document.getElementById('A_PLAYTIME').value = A_elapsed; }
+      if(e.target.id==='B_START'){ B_t0=Date.now(); clearInterval(B_iv); B_iv=setInterval(tickB,500); }
+      if(e.target.id==='B_STOP'){ clearInterval(B_iv); document.getElementById('B_PLAYTIME').value = B_elapsed; }
+    });
+
+    nextBtn.addEventListener('click', ()=>{
+      // per-step validation
+      if(step===1 && !validateConsent()) return;
+      if(step===3){
+        if(!form.elements['A_DONE'].checked){ msg.textContent='Please complete the narrative playtest and tick the confirmation box.'; return; }
+        document.getElementById('A_PLAYTIME').value = A_elapsed;
+      }
+      if(step===4 && !form.elements['A_ENJOY_0_10'].value){ msg.textContent='Please complete A10 before continuing.'; return; }
+      if(step===5){
+        if(!form.elements['B_DONE'].checked){ msg.textContent='Please complete the gameplay playtest and tick the confirmation box.'; return; }
+        document.getElementById('B_PLAYTIME').value = B_elapsed;
+      }
+      if(step===6 && !form.elements['B_ENJOY_0_10'].value){ msg.textContent='Please complete B10 before continuing.'; return; }
+      step=Math.min(maxStep, step+1); updateProgress();
+    });
+
+    prevBtn.addEventListener('click', ()=>{ step=Math.max(1, step-1); updateProgress();});
+
+    // Limit top-3 attractions
+    const topAttractions = ['A_1','A_2','A_3','A_4','A_5','A_6','A_7','A_8'];
+    topAttractions.forEach(n=>{
+      const el = form.elements[n]; if(!el) return;
+      el.addEventListener('change', ()=>{
+        const count = topAttractions.filter(k=>form.elements[k]?.checked).length;
+        if(count>3){ el.checked=false; msg.textContent='Select up to 3 attractions.'; }
+        else msg.textContent='';
+      });
+    });
+
+    // Save draft (download JSON)
+    document.getElementById('saveBtn').addEventListener('click', ()=>{
+      const data = Object.fromEntries(new FormData(form).entries());
+      const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='survey_draft.json'; a.click(); URL.revokeObjectURL(a.href);
+      msg.innerHTML = '<div class="success">Draft saved to JSON (downloaded).</div>';
+    });
+
+    // Load draft (import JSON)
+    document.getElementById('loadBtn').addEventListener('click', ()=>{
+      const i = document.createElement('input'); i.type='file'; i.accept='application/json';
+      i.onchange = () => {
+        const f = i.files[0]; if(!f) return; const r = new FileReader();
+        r.onload = () => {
+          try{
+            const data = JSON.parse(r.result);
+            Object.entries(data).forEach(([k,v])=>{
+              const el = form.elements[k]; if(!el) return;
+              if(el instanceof RadioNodeList){
+                [...form.querySelectorAll(`[name="${k}"]`)].forEach(n=>{ n.checked = n.value === v; });
+              } else if(el.type==='checkbox'){
+                el.checked = v === 'on' || v === true;
+              } else {
+                el.value = v;
+              }
+            });
+            msg.innerHTML = '<div class="success">Draft loaded from JSON.</div>';
+          }catch(e){ msg.innerHTML = '<p class="error">Invalid JSON file.</p>'; }
+        };
+        r.readAsText(f);
+      };
+      i.click();
+    });
+
+    // Submit -> show JSON payload (placeholder)
+    const formEl = document.getElementById('survey');
+    formEl.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const date = form.elements['SIG_DATE'];
+      if(date && !date.value){ msg.innerHTML = '<p class="error">Please provide a date.</p>'; return; }
+      const data = Object.fromEntries(new FormData(form).entries());
+      const payload = JSON.stringify(data, null, 2);
+      msg.innerHTML = `<div class="success"><strong>Submission ready.</strong> Copy the JSON below or connect to your endpoint.</div>`;
+      const pre = document.createElement('pre'); pre.textContent = payload; pre.className='card';
+      msg.appendChild(pre);
+      window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+    });
+
+    updateProgress();
+  </script>
+</body>
+</html>
